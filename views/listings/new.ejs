@@ -1,0 +1,72 @@
+<% layout("/layouts/boilerplate") %>
+<body>
+<div class="row">
+<div class="col-8 offset-2"> <br><br>
+<h3>Create a New Listing</h3>
+<form method="post" action="/listings" novalidate class="needs-validation" enctype="multipart/form-data">
+    <div class="mb-3"> <!-- mb3 margin bottom 3 ,these all are bootstrap class-->
+        <label for="escription" class="form-label">Title:</label>
+        <input type="text" name="listing[title]" class="form-control" required> 
+        <div class="valid-feedback">Title looks good!</div>
+         <div class="invalid-feedback">Please Enter Title </div>
+    </div>
+
+
+
+    <div class="mb-3">
+        <label for="description" class="form-label">Description:</label>
+        <textarea name="listing[description]" class="form-control" required></textarea>
+        <div class="invalid-feedback">Please Enter Description </div>
+
+    </div>
+
+    <div class="mb-3">
+        <select class="form-select" id="category" name="listing[category]" required>
+        <option value="">Select Category</option>
+        <option value="Trending">Trending</option>
+        <option value="Room">Room</option>
+        <option value="Iconic Cities">Iconic Cities</option>
+        <option value="Mountains">Mountains</option>
+        <option value="Castles">Castles</option>
+        <option value="Arctic">Arctic</option>
+        <option value="Camping">Camping</option>
+        <option value="Farms">Farms</option>
+        <option value="Amazing Pools">Amazing Pools</option>
+        <option value="Boat">Boat</option>
+        <option value="Dome">Dome</option>
+        </select>
+    </div>
+
+    <div class="mb-3">
+        <label for="image" class="form-label">UploadImage:</label>
+        <input type="file" name="listing[image]" class="form-control" >
+    </div>
+
+
+    <div class="row">
+        <div class="mb-3 col-md-4">
+          <label for="price" class="form-label">Price:</label>
+          <input type="text" name="listing[price]" class="form-control" required>
+          <div class="invalid-feedback">Please Enter Valid Price </div>
+
+        </div>
+        <div class="mb-3 col-md-8">
+          <label for="country" class="form-label">Country:</label>
+          <input type="text" name="listing[country]" class="form-control" required>
+                   <div class="invalid-feedback">Please Enter Country </div>
+
+        </div>
+        
+    </div>
+
+
+    <div class="mb-3">
+        <label for="location" class="form-label">Location:</label>
+        <input type="text" name="listing[location]" class="form-control" required>
+        <div class="invalid-feedback">Please Enter Location </div>
+
+    </div>
+<br><br>
+<button type="submit" class="btn btn-dark add-btn">Add</button><br><br>
+    </form></div></div>
+</body>

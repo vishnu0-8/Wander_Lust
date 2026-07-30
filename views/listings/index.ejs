@@ -1,0 +1,106 @@
+<% layout("/layouts/boilerplate") %>
+<!-- filter section  -->
+<div id="filters">
+
+  <div class="filter">
+    <a href="/listings?category=Trending" clas>
+      <div><i class="fa-solid fa-fire"></i></div>
+     <p>Trending</p>
+    </a>
+  </div>
+
+  <div class="filter">
+    <a href="/listings?category=Room">
+      <div><i class="fa-solid fa-bed"></i></i></div>
+      <p>Room</p>
+    </a>
+  </div>
+
+  <div class="filter">
+    <a href="/listings?category=Iconic Cities">
+      <div><i class="fa-solid fa-mountain-city"></i></div>
+      <p>Iconic Cities</p>
+    </a>
+  </div>
+
+  <div class="filter">
+    <a href="/listings?category=Mountains">
+      <div><i class="fa-solid fa-mountain"></i></div>
+      <p>Mountains</p>
+    </a>
+  </div>
+
+  <div class="filter">
+    <a href="/listings?category=Castles">
+      <div><i class="fa-brands fa-fort-awesome"></i></div>
+      <p>Castles</p>
+    </a>
+  </div>
+
+  <div class="filter">
+    <a href="/listings?category=Arctic">
+      <div><i class="fa-solid fa-snowflake"></i></div>
+      <p>Arctic</p>
+    </a>
+  </div>
+
+  <div class="filter">
+    <a href="/listings?category=Camping">
+      <div><i class="fa-solid fa-campground"></i></div>
+      <p>Camping</p>
+    </a>
+  </div>
+
+  <div class="filter">
+    <a href="/listings?category=Farms">
+      <div><i class="fa-solid fa-cow"></i></div>
+      <p>Farms</p>
+    </a>
+  </div>
+
+  <div class="filter">
+    <a href="/listings?category=Amazing Pools">
+      <div><i class="fa-solid fa-person-swimming"></i></div>
+      <p>Amazing Pools</p>
+    </a>
+  </div>
+
+  <div class="filter">
+    <a href="/listings?category=Boat">
+      <div><i class="fa-solid fa-sailboat"></i></div>
+      <p>Boat</p>
+    </a>
+  </div>
+  <div class="filter">
+    <a href="/listings?category=Dome">
+      <div><i class="fa-solid fa-igloo"></i></div>
+      <p>Dome</p>
+    </a>
+  </div>
+  <div class="tax-toggle">
+    <div class="form-check-reverse form-switch">
+    <input class="form-check-input" type="checkbox" role="switch" id="switchCheckDefault">
+    <label class="form-check-label" for="switchCheckDefault">Display Taxes</label>
+</div>
+  </div>
+</div>
+
+<!-- listings section  -->
+ <div class="row row-cols-lg-4 row-cols-md-3 row-cols-sm-1 mt-3"> <!--deciding how any will be in rows and col -->
+  <% for (let listing of allListings){%>
+    <a href="/listings/<%= listing._id  %>" class="listing-link">
+  <div class="card col listing-card">
+    <img src="<%= listing.image.url %>" class="card-img-top" alt="listing_image" style="height:20rem">
+     <div class="card-img-overlay"></div>  <!-- to write over image-->
+    <div class="card-body">
+    <p class="card-text">
+        <b><%= listing.title %> </b><br>
+       &#8377; <%=listing.price.toLocaleString("en-IN")  %>/Night <br>
+       <i class="tax-info">&nbsp;&nbsp;+18% GST</i>
+    </p>
+  </div>
+</div></a>
+<% }%>
+
+</div>
+ 
